@@ -1,8 +1,11 @@
 # European petrol prices · WU Assignment II
 
-## Online bemutató
+## [Prezentáció megnyitása](https://kolibogyo.github.io/machine-learning-field-course/)
 
-- **[Prezentáció megnyitása](https://kolibogyo.github.io/machine-learning-field-course/)**
+**Az előadáshoz kattints a fenti „Prezentáció megnyitása” címre, vagy a repó jobb oldalán, az About résznél található webcímre.** Másik számítógépről, GitHub-bejelentkezés és telepítés nélkül is használható.
+
+A GitHub fájllistájában a `.html` fájlokra kattintva a forráskód nézete nyílik meg, amely a nagy fájloknál méretkorlátot jelez. A fenti hivatkozás a kész, működő weboldalt nyitja meg.
+
 - [Külön interaktív dashboard](https://kolibogyo.github.io/machine-learning-field-course/EU_petrol_prices.html)
 - [Forráskód a GitHubon](https://github.com/kolibogyo/machine-learning-field-course)
 
