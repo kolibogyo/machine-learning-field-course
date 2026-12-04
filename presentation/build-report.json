@@ -40,14 +40,14 @@
     "build.py": "78e04268e47d0414d3241a60a8bc95c2576fd35a18750468a6923b75b9498711",
     "src/chart.js": "083aff8c207f3abf261690cad89f22b7f9c97e286654bb417100e3f0ad7d5819",
     "src/template.html": "ba501c391c02a2911e26fada9177e8ee36a8e93833fe15ebf6c9693fc3eddfb5",
-    "src/examples.js": "68872194a16c9ac178e469565cfe7c6eecf99f3bf80d994aefda7e13106cc7e9",
-    "src/presentation.html": "a5f5670d0d19e4caa095268955e285cf52d921447e1c873bc739c753b3f5084b",
+    "src/examples.js": "729ed7c736d1e0baa869aeadbcd14be0a878791b2934e999eb24ca8467637c1b",
+    "src/presentation.html": "6d78994b314cbfa20d75d0bca64e5be22926cdb0ec87220be541ccd4d7f3e5f6",
     "scripts/build_presentation.py": "9b0e46918796ae3293095a6fa6f5c3902bad64bd03a4976fb1b02264937d9dcc"
   },
   "screenshots": {
     "stack": {
       "file": "presentation/assets/stack.png",
-      "sha256": "8fe43bccb01e220d1c9e8f2eabb7ff6987b87512fb5b3227ecb1865764d43e71",
+      "sha256": "2c29920c64c79255d36210bd6079b99c4a6c54461c80a2df97d1762f8be3a701",
       "state": {
         "firstWeek": 834,
         "lastWeek": 1093,
@@ -148,7 +148,7 @@
   "snippets": {
     "bars": {
       "file": "src/examples.js",
-      "line": 15,
+      "line": 17,
       "code": "const bars = vl.markBar({size: 72}).data(components).encode(\n  vl.x().fieldN('year'),\n  vl.y().fieldQ('huf').stack('zero')\n    .scale({domain: [0, 600]}).title('HUF per litre'),\n  vl.color().fieldN('part'),\n  vl.order().fieldQ('order')\n);"
     },
     "price-pair": {

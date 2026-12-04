@@ -7,8 +7,10 @@ function reportedPriceChart() {
     {year: '2026', retail: 559, tax: 352}
   ];
   const components = reported.flatMap(({year, retail, tax}) => [
-    {year, part: 'Before tax', huf: retail - tax, order: 0},
-    {year, part: 'Reported tax', huf: tax, order: 1}
+    {year, part: 'Before tax', huf: retail - tax, order: 0,
+      midpoint: (retail - tax) / 2, labelColour: '#172b44'},
+    {year, part: 'Reported tax', huf: tax, order: 1,
+      midpoint: retail - tax / 2, labelColour: '#ffffff'}
   ]);
   // snippet:reported:end
   // snippet:bars:start
@@ -25,7 +27,13 @@ function reportedPriceChart() {
       .legend({title: null, orient: 'bottom'}));
   const totals = vl.markText({dy: -14, fontSize: 24, fontWeight: 'bold', color: '#172b44'})
     .data(reported).encode(vl.x().fieldN('year'), vl.y().fieldQ('retail'), vl.text().fieldQ('retail'));
-  return vl.layer(colouredBars, totals).width(460).height(290)
+  const componentLabels = vl.markText({fontSize: 22, fontWeight: 'bold', baseline: 'middle'})
+    .data(components).encode(
+      vl.x().fieldN('year'), vl.y().fieldQ('midpoint'),
+      vl.text().fieldQ('huf').format('.0f'),
+      vl.color().fieldN('labelColour').scale(null).legend(null)
+    );
+  return vl.layer(colouredBars, componentLabels, totals).width(460).height(290)
     .config({background: 'white', view: {stroke: null}, font: 'Arial',
       axis: {labelFontSize: 18, titleFontSize: 18, domain: false, gridColor: '#e1e7ed'},
       legend: {labelFontSize: 18, titleFontSize: 18}}).toSpec();
