@@ -117,7 +117,7 @@ body.example-mode{color:#202020}
     <button type="button" id="end-handle" class="timeline-handle" role="slider" aria-label="End date" aria-orientation="horizontal" aria-describedby="timeline-help" title="Drag to change the end date"></button>
   </div>
   <div id="timeline-years" class="timeline-years" aria-hidden="true"></div>
-  <div class="date-inputs"><label>From <input id="range-start" type="date"></label><label>To <input id="range-end" type="date"></label><button id="december-example" type="button">Explore December 2022</button></div>
+  <div class="date-inputs"><label>From <input id="range-start" type="date"></label><label>To <input id="range-end" type="date"></label></div>
 </div>
 <div class="bottom">
   <b>Select countries</b><div id="choices" class="choices"></div>
@@ -557,7 +557,6 @@ for(const [id,edge] of [['range-start','start'],['range-end','end']]){
     span.value='custom';updateWeek();
   };
 }
-$('december-example').onclick=()=>setState({countries:['HU'],start:'2022-10-03',end:'2022-12-12',basis:'nom',weighted:false});
 function setState(options={}) {
   if(options.countries){selected.clear();options.countries.forEach((code,i)=>selected.set(code,palette[i%palette.length]));}
   if(options.basis)basis.value=options.basis;

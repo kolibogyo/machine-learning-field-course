@@ -117,7 +117,7 @@ def check_dashboard(page, checks):
     page.locator('#start-handle').focus();page.keyboard.press('ArrowRight');page.wait_for_timeout(50)
     check("petrol.state.firstWeek===1 && document.getElementById('span').value==='custom'", 'The full-history range can be resized with the keyboard')
 
-    page.locator('#december-example').click()
+    page.evaluate("petrol.setState({countries:['HU'],start:'2022-10-03',end:'2022-12-12',basis:'nom',weighted:false})")
     before=page.evaluate("({price:petrol.price('HU',petrol.state.lastWeek),tax:petrol.data.data.HU[petrol.state.lastWeek][1],last:petrol.state.lastWeek})")
     page.locator('#basis').select_option('real')
     after=page.evaluate("({price:petrol.price('HU',petrol.state.lastWeek),tax:petrol.data.data.HU[petrol.state.lastWeek][1],last:petrol.state.lastWeek})")
@@ -246,7 +246,8 @@ def build_presentation(root, payload):
         frame.locator('#btnAT').wait_for()
         frame.locator('#btnAT').click()
         assert frame.locator('#btnAT').get_attribute('aria-pressed')=='true'
-        frame.locator('#december-example').click()
+        frame.locator('#range-start').fill('2022-10-03');frame.locator('#range-start').press('Tab')
+        frame.locator('#range-end').fill('2022-12-12');frame.locator('#range-end').press('Tab')
         before=frame.locator('#info').inner_text()
         frame.locator('#basis').select_option('real')
         after=frame.locator('#info').inner_text()

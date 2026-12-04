@@ -38,11 +38,11 @@
   },
   "sourceHashes": {
     "build.py": "78e04268e47d0414d3241a60a8bc95c2576fd35a18750468a6923b75b9498711",
-    "src/chart.js": "1788d537e87facde92b02b59bee618be661271fc00448b8663012dbd690cfd88",
-    "src/template.html": "bf1972a8fe5ca9f9180fdc80dc8ddbeb182cc0ad10242f37178e8d1824b40d3c",
+    "src/chart.js": "083aff8c207f3abf261690cad89f22b7f9c97e286654bb417100e3f0ad7d5819",
+    "src/template.html": "ba501c391c02a2911e26fada9177e8ee36a8e93833fe15ebf6c9693fc3eddfb5",
     "src/examples.js": "68872194a16c9ac178e469565cfe7c6eecf99f3bf80d994aefda7e13106cc7e9",
-    "src/presentation.html": "2f35f146d67eb47eb0b6a6abb5e1009673e7d51518ce8d6898ab0f74a43d47a3",
-    "scripts/build_presentation.py": "4b88548d5b8fdee836a61e883f2941d2c2701cd2de9f020589cff1d71365e106"
+    "src/presentation.html": "a5f5670d0d19e4caa095268955e285cf52d921447e1c873bc739c753b3f5084b",
+    "scripts/build_presentation.py": "9b0e46918796ae3293095a6fa6f5c3902bad64bd03a4976fb1b02264937d9dcc"
   },
   "screenshots": {
     "stack": {

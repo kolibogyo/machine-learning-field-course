@@ -87,8 +87,6 @@ A térkép és az országgombok ugyanazt a kiválasztást állítják. Az időab
 
 A Tax-weighted line width kapcsoló a heti szakasz kezdőhetének adóarányát kódolja 0,4–9 pixel között. Az alsó százalékos panel mindkét módban megmarad. Egy adott országválasztáson és árbázison belül az időablak mozgatása nem változtatja az y skálákat.
 
-Az „Explore December 2022” gomb a bemutató magyar példájára ugrik. A To mezőben 2022-12-05 és 2022-12-12 között váltva látható, hogy az ár és az adó euróösszege nő, miközben az adó százalékos aránya csökken.
-
 ## Kurzus és források
 
 - Assignment II: https://data-science.wifo.ac.at/lecture-notes/data-viz.html#/assignment-ii

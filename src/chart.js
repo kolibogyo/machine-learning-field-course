@@ -423,7 +423,6 @@ for(const [id,edge] of [['range-start','start'],['range-end','end']]){
     span.value='custom';updateWeek();
   };
 }
-$('december-example').onclick=()=>setState({countries:['HU'],start:'2022-10-03',end:'2022-12-12',basis:'nom',weighted:false});
 function setState(options={}) {
   if(options.countries){selected.clear();options.countries.forEach((code,i)=>selected.set(code,palette[i%palette.length]));}
   if(options.basis)basis.value=options.basis;
