@@ -1,0 +1,222 @@
+{
+  "checks": [
+    "Hungary is selected by default",
+    "Compatible Vega 5, Vega-Lite 5 and JavaScript API loaded",
+    "Rendered x domain matches the actual selected dates",
+    "Tax axis is fixed at 0–100 percent",
+    "Austria button adds the country and its readout",
+    "Country colour agrees across selected button, map and chart input",
+    "Austria button removes the country",
+    "A real map click adds Austria",
+    "A second map click removes Austria",
+    "Dragging the left handle changes only the starting date",
+    "Dragging the right handle changes only the ending date",
+    "Panning shifts both boundaries and preserves the price scale",
+    "The full-history range can be resized with the keyboard",
+    "Current/2025 euros change the price for the same week, preserving the tax share",
+    "Missing HICP produces no real price or plotted observation",
+    "Missing price observations are never bridged by a line segment",
+    "No segment spans a gap longer than eight days",
+    "The width switch activates genuine tax-encoded weekly rules",
+    "Line-width mode preserves the data window and price domain",
+    "The width switch restores constant-width lines",
+    "Real-price mode stops at the last available HICP week",
+    "Empty country selection has a usable prompt",
+    "Dashboard fits a narrow mobile viewport",
+    "Fixed/weighted screenshots use identical observations, date bounds and y domains",
+    "All nine sections appear in normal document flow, with heading/code/prose/output order",
+    "Plain white article has no slide navigation, code boxes or coloured code backgrounds",
+    "Width comparison switches in place with no layout movement, using mouse and keyboard",
+    "Embedded offline dashboard supports selection, price basis, date changes and width mode",
+    "Scrolling article fits desktop and mobile widths without horizontal page overflow",
+    "Entire build and live article verified with browser networking offline"
+  ],
+  "versions": {
+    "vega": "5.33.1",
+    "vegaLite": "5.23.0",
+    "vegaLiteApi": "5.6.0"
+  },
+  "sourceHashes": {
+    "build.py": "78e04268e47d0414d3241a60a8bc95c2576fd35a18750468a6923b75b9498711",
+    "src/chart.js": "1788d537e87facde92b02b59bee618be661271fc00448b8663012dbd690cfd88",
+    "src/template.html": "bf1972a8fe5ca9f9180fdc80dc8ddbeb182cc0ad10242f37178e8d1824b40d3c",
+    "src/examples.js": "68872194a16c9ac178e469565cfe7c6eecf99f3bf80d994aefda7e13106cc7e9",
+    "src/presentation.html": "2f35f146d67eb47eb0b6a6abb5e1009673e7d51518ce8d6898ab0f74a43d47a3",
+    "scripts/build_presentation.py": "4b88548d5b8fdee836a61e883f2941d2c2701cd2de9f020589cff1d71365e106"
+  },
+  "screenshots": {
+    "stack": {
+      "file": "presentation/assets/stack.png",
+      "sha256": "8fe43bccb01e220d1c9e8f2eabb7ff6987b87512fb5b3227ecb1865764d43e71",
+      "state": {
+        "firstWeek": 834,
+        "lastWeek": 1093,
+        "availableLast": 1093,
+        "countries": [
+          "HU"
+        ],
+        "basis": "nom",
+        "weighted": false
+      }
+    },
+    "rows": {
+      "file": "presentation/assets/rows.png",
+      "sha256": "bd45a35bb89ba2fa26d28e3c336362926073ef21a33e9e21abbc3cc7c718040d",
+      "state": {
+        "firstWeek": 834,
+        "lastWeek": 1093,
+        "availableLast": 1093,
+        "countries": [
+          "HU"
+        ],
+        "basis": "nom",
+        "weighted": false
+      }
+    },
+    "real": {
+      "file": "presentation/assets/real.png",
+      "sha256": "f133e635e2c6bbc30faea4a06399f9924cfc4151b511d134090b8c905a93aab7",
+      "state": {
+        "firstWeek": 834,
+        "lastWeek": 1093,
+        "availableLast": 1093,
+        "countries": [
+          "HU"
+        ],
+        "basis": "real",
+        "weighted": false
+      }
+    },
+    "line": {
+      "file": "presentation/assets/line.png",
+      "sha256": "7639dd93ed1cfc5b335d131b3536448e14b8d54d05cbba23179ba778d843dfae",
+      "state": {
+        "firstWeek": 246,
+        "lastWeek": 1093,
+        "availableLast": 1093,
+        "countries": [
+          "HU"
+        ],
+        "basis": "nom",
+        "weighted": false
+      }
+    },
+    "panels": {
+      "file": "presentation/assets/panels.png",
+      "sha256": "a828c52772e4ac7a74e64ae221d318fbf82ac720e64003c8f69037fca85b2e15",
+      "state": {
+        "firstWeek": 246,
+        "lastWeek": 1093,
+        "availableLast": 1093,
+        "countries": [
+          "HU"
+        ],
+        "basis": "nom",
+        "weighted": false
+      }
+    },
+    "weighted": {
+      "file": "presentation/assets/weighted.png",
+      "sha256": "861140f48ae667a435e14565835901df3220117db0cc687a708343018146d745",
+      "state": {
+        "firstWeek": 246,
+        "lastWeek": 1093,
+        "availableLast": 1093,
+        "countries": [
+          "HU"
+        ],
+        "basis": "nom",
+        "weighted": true
+      }
+    },
+    "linked": {
+      "file": "presentation/assets/linked.png",
+      "sha256": "350d3fbd83ab0089ae4c51d464da5ad1aeb1d59ebdacf75bd75485230e0b4ab7",
+      "state": {
+        "firstWeek": 246,
+        "lastWeek": 1093,
+        "availableLast": 1093,
+        "countries": [
+          "HU",
+          "AT"
+        ],
+        "basis": "nom",
+        "weighted": false
+      }
+    }
+  },
+  "snippets": {
+    "bars": {
+      "file": "src/examples.js",
+      "line": 15,
+      "code": "const bars = vl.markBar({size: 72}).data(components).encode(\n  vl.x().fieldN('year'),\n  vl.y().fieldQ('huf').stack('zero')\n    .scale({domain: [0, 600]}).title('HUF per litre'),\n  vl.color().fieldN('part'),\n  vl.order().fieldQ('order')\n);"
+    },
+    "price-pair": {
+      "file": "build.py",
+      "line": 48,
+      "code": "retail = gross / 1000\ntax_share = 100 * (gross - net) / gross"
+    },
+    "country-week": {
+      "file": "src/chart.js",
+      "line": 79,
+      "code": "rows.push({\n  country: db.names[code],\n  week,\n  retail,\n  tax: db.data[code][i][1],\n  run\n});"
+    },
+    "real-price": {
+      "file": "src/chart.js",
+      "line": 63,
+      "code": "if (basis.value === 'nom') return nominal;\nconst hicp = db.indices[i];\nreturn hicp ? nominal * 100 / hicp : null;"
+    },
+    "encodings": {
+      "file": "src/chart.js",
+      "line": 210,
+      "code": "let week = vl.x().fieldT('week');\nlet value = vl.y().fieldQ(field);\nlet countryColour = vl.color().fieldN('country');"
+    },
+    "series": {
+      "file": "src/chart.js",
+      "line": 223,
+      "code": "const series = vl.markLine({clip: true, strokeWidth: 2.4})\n  .data({name: 'weekly'})\n  .encode(\n    week, value, countryColour,\n    vl.detail().fieldN('run'),\n    vl.order().fieldT('week')\n  );"
+    },
+    "concat": {
+      "file": "src/chart.js",
+      "line": 269,
+      "code": "const chart = vl.vconcat(pricePanel, taxPanel)\n  .resolve({scale: {x: 'shared', y: 'independent'}});"
+    },
+    "layer": {
+      "file": "src/chart.js",
+      "line": 258,
+      "code": "return vl.layer(priceMark, lastPoint, hover)\n  .width(width).height(field === 'retail' ? 228 : 114);"
+    },
+    "width-scale": {
+      "file": "src/chart.js",
+      "line": 239,
+      "code": "vl.size().fieldQ('tax')\n  .scale({domain: [0, 100], range: [0.4, 9]})\n  .legend({title: 'Tax share (%)', values: [25, 50, 75], orient: 'bottom'})"
+    },
+    "width-choice": {
+      "file": "src/chart.js",
+      "line": 246,
+      "code": "const priceMark =\n  field === 'retail' && widthToggle.checked ? taxSegments : series;"
+    },
+    "map-mark": {
+      "file": "src/chart.js",
+      "line": 316,
+      "code": "const mapSpec = vl.markGeoshape({\n  stroke: '#fcfcfa',\n  strokeWidth: 0.65\n})\n  .data({name: 'borders'})"
+    },
+    "map-click": {
+      "file": "src/chart.js",
+      "line": 334,
+      "code": "mapView.addEventListener('click', (event, item) => {\n  const code = item?.datum?.properties?.code;\n  if (db.names[code]) toggle(code);\n});"
+    }
+  },
+  "audit": {
+    "date": "2026-02-16",
+    "retailHuf": 559.25,
+    "netHuf": 278.55,
+    "taxHuf": 280.7
+  },
+  "widthComparison": {
+    "identicalDataAndAxes": true,
+    "rowsHash": "ff15cb0d9e44b32e24abdb52b441deec1c9a4d47ced3a2ea342a36676dcdb5f1"
+  },
+  "networkRequests": [],
+  "browserErrors": []
+}

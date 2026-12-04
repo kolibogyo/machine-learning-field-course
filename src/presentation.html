@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>European petrol prices — Assignment II</title>
+<style>
+* { box-sizing: border-box; }
+body { max-width: 1000px; margin: 0 auto; padding: 48px 28px 80px; background: white; color: #202020; font: 18px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif; }
+h1, h2 { line-height: 1.25; font-weight: 600; }
+h1 { font-size: 36px; margin: 0 0 12px; }
+h2 { font-size: 28px; margin: 0 0 24px; }
+p { margin: 16px 0; }
+a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+section { margin-top: 72px; scroll-margin-top: 24px; }
+figure { margin: 28px 0; }
+figcaption { font-size: 14px; color: #555; margin-top: 8px; }
+.code { margin: 0 0 24px; }
+.code figcaption { margin: 0 0 8px; }
+pre { margin: 0; padding: 0; overflow-x: auto; font-size: 16px; line-height: 1.6; tab-size: 2; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+pre .syntax-keyword { color: #0000ff; }
+pre .syntax-string { color: #a31515; }
+pre .syntax-number { color: #098658; }
+pre .syntax-function { color: #795e26; }
+pre .syntax-name { color: #001080; }
+pre .syntax-comment { color: #008000; }
+p code { font-size: .9em; }
+img { display: block; width: 100%; height: auto; }
+.width-switch { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; cursor: pointer; }
+.width-switch input { width: 18px; height: 18px; margin: 0; }
+.width-images { aspect-ratio: 3 / 2; }
+.width-images img[hidden] { display: none; }
+.narrow { max-width: 620px; }
+table { border-collapse: collapse; width: 100%; margin: 24px 0; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 20px 10px 0; text-align: left; border-bottom: 1px solid #ddd; }
+.source { font-size: 15px; }
+iframe { display: block; width: 100%; height: 1450px; border: 0; margin-top: 28px; }
+@media (max-width: 600px) { body { padding: 28px 18px 48px; font-size: 17px; } h1 { font-size: 30px; } h2 { font-size: 25px; } section { margin-top: 56px; } pre { font-size: 14px; } }
+@media print { section { break-inside: auto; } h2 { break-after: avoid; } figure { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+<h1>European petrol prices</h1>
+<p>WU Data Science · Assignment II. From two reported prices to an interactive weekly comparison.</p>
+
+<section id="original">
+<h2>What can two petrol prices tell us?</h2>
+<p>The post compares petrol prices and tax amounts in <strong>2010 and 2026</strong>, but leaves the years between them invisible. <strong>How did prices and tax shares evolve over time?</strong></p>
+
+<p><strong>Figures reported in the original post · transcription</strong></p>
+<table><thead><tr><th>Year</th><th>Retail price (Ft/L)</th><th>Reported tax (Ft/L)</th></tr></thead><tbody><tr><td>2010</td><td>344</td><td>189</td></tr><tr><td>2026</td><td>559</td><td>352</td></tr></tbody></table>
+
+<p class="source"><a href="https://www.facebook.com/peter.magyar.102/posts/pfbid02AfeSHFW2Us9h1nwxvYRhSUrXsPj6op1KtdE5s8fQHkc3P92ySXDkHvnBqpLKNB71l" target="_blank" rel="noreferrer">Original post</a> · <a href="https://www.szeretlekmagyarorszag.hu/hirek/magyar-peter-benzinar-adoemeles-orban-kormany/" target="_blank" rel="noreferrer">Article reporting the figures</a></p>
+</section>
+
+<section id="components">
+<h2>Stack the two parts of a litre</h2>
+{{code:bars}}
+<p>Stacked bars show the <strong>price before tax and the reported tax</strong> on one zero-based scale. The post reports 352 Ft/L tax in 2026; the Bulletin records <strong>{{audit:retailHuf}} − {{audit:netHuf}} = {{audit:taxHuf}} Ft/L</strong> on 16 February, so the weekly dashboard uses a different source.</p>
+
+<figure class="narrow"><img src="{{image:stack}}" alt="Two stacked columns using the original reported figures, with totals of 344 and 559 HUF per litre"><figcaption>Reported price components · HUF per litre</figcaption></figure>
+</section>
+
+<section id="observations">
+<h2>Build one row per country and week</h2>
+{{code:price-pair}}
+{{code:country-week}}
+<p>I match gross and net prices by country and date, converting EUR per 1,000 litres into <strong>EUR per litre and percentage tax share</strong>. Each row represents <strong>one country in one week</strong>; missing observations break the line.</p>
+
+<figure><img src="{{image:rows}}" alt="Actual Hungarian observations on 5 and 12 December 2022: price rises while the tax share falls"><figcaption>Hungary · 5 and 12 December 2022</figcaption></figure>
+</section>
+
+<section id="real-prices">
+<h2>What did a litre cost in 2025 euros?</h2>
+{{code:real-price}}
+<p>The monthly euro-area HICP converts nominal prices into <strong>2025 euros</strong>. The price changes, but the <strong>tax share stays the same</strong> because the common deflator cancels from the ratio.</p>
+
+<figure><img src="{{image:real}}" alt="The same Hungarian week in current and 2025 euros, with unchanged tax share"><figcaption>Hungary · 12 December 2022 · current and 2025 euros</figcaption></figure>
+</section>
+
+<section id="weekly-line">
+<h2>Turn weekly observations into a line</h2>
+{{code:encodings}}
+{{code:series}}
+<p><strong>Time maps to x, price to y and country to colour</strong>: temporal (T), quantitative (Q) and nominal (N) encodings. Straight segments connect weekly observations, with <strong>no smoothing or annual aggregation</strong>.</p>
+
+<figure><img src="{{image:line}}" alt="Hungary’s weekly petrol price between 2010 and 2026"><figcaption>Hungary · weekly retail price</figcaption></figure>
+</section>
+
+<section id="aligned-panels">
+<h2>Read price and tax share on the same timeline</h2>
+{{code:concat}}
+{{code:layer}}
+<p><strong>Layering</strong> combines the line, endpoint and tooltip marks; <strong>vertical concatenation</strong> places price above tax share. The panels share dates but retain separate, stable y scales: <strong>EUR per litre and 0–100%</strong>.</p>
+
+<figure><img src="{{image:panels}}" alt="Aligned Hungarian retail-price and tax-share panels"><figcaption>Hungary · retail price and tax share</figcaption></figure>
+</section>
+
+<section id="line-width">
+<h2>What does line width add?</h2>
+{{code:width-scale}}
+{{code:width-choice}}
+<p>Use the switch to compare fixed and tax-weighted lines with <strong>identical data and axes</strong>. Width adds a visual cue, but the <strong>percentage axis is more precise</strong> and fixed-width lines are easier to follow when countries overlap.</p>
+
+<figure id="width-comparison">
+  <label class="width-switch"><input type="checkbox" id="compare-width" aria-controls="width-fixed width-weighted" aria-describedby="width-caption"> Tax-weighted line width</label>
+  <div class="width-images">
+    <img id="width-fixed" src="{{image:panels}}" alt="Fixed line width for Hungary with its tax-share reference panel" width="1800" height="1200">
+    <img id="width-weighted" src="{{image:weighted}}" alt="Tax-weighted line width for the identical Hungarian observations" width="1800" height="1200" hidden>
+  </div>
+  <figcaption id="width-caption" aria-live="polite">Fixed line width</figcaption>
+</figure>
+</section>
+
+<section id="countries">
+<h2>Link the map to the country comparison</h2>
+{{code:map-mark}}
+{{code:map-click}}
+<p>The map and country buttons share <strong>one selection</strong>, with matching colours across both charts and the weekly summary. Keeping country lines on <strong>the same axes</strong> makes the price gap directly visible.</p>
+
+<figure><img src="{{image:linked}}" alt="Hungary and Austria selected together, using matching colours on the map and both charts"><figcaption>Hungary and Austria</figcaption></figure>
+</section>
+
+<section id="dashboard">
+<h2>Explore the finished dashboard</h2>
+<p>Add Austria, change the time window and price basis, then toggle <strong>tax-weighted line width</strong>. Compare 5 and 12 December 2022 to see <strong>price and tax amount rise while the tax share falls</strong>.</p>
+
+<p><a href="EU_petrol_prices.html" target="_blank" rel="noreferrer">Open the dashboard separately</a></p>
+<iframe id="demo" title="Interactive European petrol-price dashboard"></iframe>
+</section>
+
+</main>
+<script type="application/json" id="dashboard-data">{{dashboard-json}}</script>
+<script>
+const widthSwitch = document.getElementById('compare-width');
+function showWidthComparison() {
+  document.getElementById('width-fixed').hidden = widthSwitch.checked;
+  document.getElementById('width-weighted').hidden = !widthSwitch.checked;
+  document.getElementById('width-caption').textContent = widthSwitch.checked ? 'Tax-weighted line width' : 'Fixed line width';
+}
+widthSwitch.addEventListener('change', showWidthComparison);
+showWidthComparison();
+
+// Let the embedded dashboard participate in the page's ordinary vertical scroll.
+const frame = document.getElementById('demo');
+frame.addEventListener('load', () => {
+  const body = frame.contentDocument.body;
+  const resize = () => { frame.style.height = Math.ceil(body.getBoundingClientRect().height + 16) + 'px'; };
+  new ResizeObserver(resize).observe(body);
+  resize();
+});
+frame.srcdoc = JSON.parse(document.getElementById('dashboard-data').textContent);
+</script>
+</body>
+</html>

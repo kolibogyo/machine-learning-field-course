@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petrol prices across Europe</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1240px;margin:0 auto;padding:4vw;font:16px/1.45 system-ui;color:#172b44;background:#fff}
+h1{font:500 clamp(34px,5vw,62px)/1.08 system-ui;margin:8px 0}
+p{margin:8px 0 20px}
+.controls,.bottom{border-top:1px solid #bbc7c7;padding:16px 0}
+.controls{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap}
+select,button{font:inherit;color:inherit}
+select{padding:6px 30px 6px 10px;border:1px solid #b0bfbd;border-radius:6px;background-color:white;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23193239' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.date-range{margin-left:auto;font-variant-numeric:tabular-nums;font-size:14px}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:20px}
+.chart-panel,#plot{min-width:0}
+#plot{min-height:470px}
+canvas{max-width:100%;display:block}
+#plot svg{max-width:100%;height:auto;display:block}
+#map svg{width:100%;height:auto;display:block}
+#map .marks{cursor:pointer}
+#tooltip{position:fixed;z-index:100;background:#142b45;color:white;padding:12px 16px;border-radius:6px;pointer-events:none;font-size:14px;box-shadow:0 4px 20px #0002}
+.date-inputs{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:14px}
+.date-inputs input{font:inherit;padding:5px;border:1px solid #b0bfbd;border-radius:5px}
+.width-option{display:flex;align-items:center;gap:8px}
+.width-option input{width:18px;height:18px;accent-color:#245e91}
+#milestone-output{max-width:1200px;background:white}
+body.example-mode{max-width:none;padding:24px}
+body.example-mode #dashboard{display:none}
+.example-subtitle{color:#516376;font-size:17px;margin:6px 0 18px}
+.example-table{border-collapse:collapse;width:100%;font-size:21px;font-variant-numeric:tabular-nums}
+.example-table th,.example-table td{text-align:left;padding:16px;border-bottom:1px solid #d5e0e9}
+.example-table th{color:#245e91;font-weight:600;background:#eff5fa}
+.example-note{font-size:18px;line-height:1.55;margin-top:18px;color:#40566d}
+.value-comparison{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.value-card{border:1px solid #c9d8e6;border-top:4px solid #245e91;padding:24px;border-radius:4px}
+.value-card h3{margin:0 0 10px;font-size:22px}.value-card strong{display:block;font-size:48px;color:#245e91}.value-card p{margin:12px 0 0;font-size:20px}
+.example-legend{font-size:18px;margin:0 0 10px;color:#40566d}
+.map-panel p{font-size:14px;color:#506469;margin:9px 0 0}
+#map{display:block;width:100%;background:#eaf2f3;border-radius:8px}
+.chart-key{font-size:14px;color:#506469;margin:8px 0 18px}
+.navigator{margin:12px 0 24px}
+.navigator-heading{display:flex;gap:8px 20px;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.navigator-heading label{font-weight:600}
+#timeline-help{font-size:14px;color:#506469}
+.timeline{position:relative;height:82px;overflow:hidden;background:#eef2f1;border:1px solid #c4cfcd;border-radius:7px;isolation:isolate}
+#overview{position:absolute;inset:4px 0;width:100%;height:72px;opacity:.8}
+.timeline-mask{position:absolute;top:0;bottom:0;background:rgba(250,249,246,.65);pointer-events:none}
+#mask-before{left:0}#mask-after{right:0}
+.timeline-window{position:absolute;top:0;bottom:0;border:2px solid #335563;border-radius:5px;background:rgba(51,85,99,.04);min-width:2px;cursor:grab;touch-action:none}
+.timeline-handle{position:absolute;top:0;bottom:0;width:28px;transform:translateX(-50%);padding:0;border:0;border-radius:0;background:transparent;cursor:ew-resize;touch-action:none}
+.timeline-handle::after{content:"";position:absolute;top:25px;left:10px;width:8px;height:28px;border:2px solid #faf9f6;border-radius:4px;background:#335563}
+#start-handle{margin-left:7px}#end-handle{margin-left:-7px}
+.timeline.is-narrow #start-handle{bottom:41px}.timeline.is-narrow #end-handle{top:41px}
+.timeline.is-narrow .timeline-handle::after{top:6px}
+#window-label{position:absolute;left:50%;top:5px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600;background:#faf9f6e8;padding:0 6px;border-radius:3px}
+#window-label{pointer-events:none}
+.timeline{touch-action:none}
+.timeline.is-dragging,.timeline.is-dragging *{cursor:grabbing}
+.timeline.is-resizing,.timeline.is-resizing *{cursor:ew-resize}
+.timeline:has(:focus-visible){outline:3px solid #107c79;outline-offset:3px}
+.timeline-window:focus-visible{outline:2px solid #107c79;outline-offset:-5px}
+.timeline-handle:focus-visible{outline:0;background:rgba(16,124,121,.15)}
+.timeline-years{display:flex;justify-content:space-between;margin-top:5px;font-size:13px;color:#506469;font-variant-numeric:tabular-nums}
+.choices{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 20px}
+button{background:white;border:1px solid #b0bfbd;border-radius:6px;padding:5px 11px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--col);box-shadow:inset 0 -3px var(--col);font-weight:650}
+button:focus-visible,select:focus-visible{outline:3px solid #107c79;outline-offset:3px}
+path[data-code]{cursor:pointer}
+.snapshot-heading{font-size:14px;margin:0 0 10px;color:#506469}
+#info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;font-variant-numeric:tabular-nums}
+.country-card{border:1px solid #d0d9d7;border-left:4px solid var(--col);border-radius:6px;padding:12px 14px;min-width:0}
+.card-heading{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.card-heading b{color:var(--col)}.card-heading strong{font-size:20px;font-weight:550}
+.tax-bar{height:12px;background:#dce3e2;border-radius:3px;overflow:hidden;margin:12px 0 7px;display:flex;justify-content:flex-end}
+.tax-bar span{display:block;height:100%;background:var(--col)}
+.tax-amounts{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:14px;color:#506469}
+.country-card p{font-size:14px;margin:8px 0 0;color:#506469}
+footer{font-size:13px;color:#506469}a{color:inherit}
+@media(max-width:720px){body{padding:5vw}.grid{grid-template-columns:1fr;gap:8px}#map{max-height:250px}.date-range{width:100%;margin-left:0}.navigator-heading{display:block}#timeline-help{display:block;margin-top:4px}.controls{gap:10px 16px}}
+/* Plain output views for the accompanying article. */
+body.example-mode{color:#202020}
+.example-table th{color:#202020;background:white}
+.value-card{border:0;border-radius:0;padding:16px 0;background:white}
+.value-card strong{color:#202020}
+</style>
+</head>
+<body>
+<main id="dashboard">
+<h1>Petrol prices across Europe</h1>
+<p>Weekly retail prices for Euro-super 95. Compare prices and tax shares on two aligned charts.</p>
+<div class="controls">
+  <label>Price basis <select id="basis"><option value="nom">Current euros</option><option value="real">2025 euros</option></select></label>
+  <label>Time window <select id="span"><option value="custom">Custom range</option><option value="3">3 years</option><option value="5" selected>5 years</option><option value="10">10 years</option><option value="all">All history</option></select></label>
+  <label class="width-option"><input id="width-toggle" type="checkbox"> Tax-weighted line width</label>
+  <output id="date" class="date-range" aria-label="Visible date range"></output>
+</div>
+<div class="grid" id="comparison">
+  <div class="chart-panel">
+    <div id="plot" role="img" aria-label="Retail prices and tax shares over the visible time window, with matching country colours"></div>
+    <p class="chart-key">One colour per country. Both charts share the same dates; tax share has its own 0–100% scale.</p>
+  </div>
+  <div class="map-panel">
+    <div id="map" aria-label="Select EU countries"></div>
+    <p>Select countries on the map or below. Matching colours link the map, lines and price breakdown.</p>
+  </div>
+</div>
+<div class="navigator">
+  <div class="navigator-heading"><b>Explore the timeline</b><span id="timeline-help">Drag either edge to change the dates. Drag the middle to move the whole window.</span></div>
+  <div id="timeline" class="timeline" role="group" aria-label="Visible time window">
+    <svg id="overview" viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div id="mask-before" class="timeline-mask"></div><div id="mask-after" class="timeline-mask"></div>
+    <div id="window" class="timeline-window" role="slider" tabindex="0" aria-label="Move the whole time window" aria-orientation="horizontal" aria-describedby="timeline-help"><span id="window-label"></span></div>
+    <button type="button" id="start-handle" class="timeline-handle" role="slider" aria-label="Start date" aria-orientation="horizontal" aria-describedby="timeline-help" title="Drag to change the start date"></button>
+    <button type="button" id="end-handle" class="timeline-handle" role="slider" aria-label="End date" aria-orientation="horizontal" aria-describedby="timeline-help" title="Drag to change the end date"></button>
+  </div>
+  <div id="timeline-years" class="timeline-years" aria-hidden="true"></div>
+  <div class="date-inputs"><label>From <input id="range-start" type="date"></label><label>To <input id="range-end" type="date"></label><button id="december-example" type="button">Explore December 2022</button></div>
+</div>
+<div class="bottom">
+  <b>Select countries</b><div id="choices" class="choices"></div>
+  <p class="snapshot-heading">At the end of the window · Week of <strong id="snapshot-date"></strong>. Coloured bars show the tax portion of each price.</p>
+  <div id="info"></div>
+</div>
+<footer>Prices include duties and taxes. Tax share = (retail price − price before taxes) / retail price. Real prices use the euro-area monthly all-items HICP (2025 = 100). A week uses the index for its starting month. Gaps indicate unavailable data. For non-euro countries, exchange-rate movements affect the price in euros.<br>Sources: <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en">European Commission · Weekly Oil Bulletin</a> / <a href="https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table">Eurostat · HICP</a> / © EuroGeographics for the administrative boundaries, GISCO 2024.</footer>
+</main>
+<div id="milestone-output" hidden></div><div id="tooltip" hidden></div>
+<script>__VEGA__</script><script>__VL__</script><script>__VL_API__</script><script>const db=__DATA__;</script><script>
+__APP__
+</script><script>__EXAMPLES__</script>
+</body>
+</html>

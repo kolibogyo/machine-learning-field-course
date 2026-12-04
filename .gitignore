@@ -1,12 +1,18 @@
-# build output 
+.venv/
+.playwright/
+__pycache__/
+.DS_Store
+
+# Existing course projects
 website/
 .quarto/
-
-# data
 *.parquet
-
-# secrets
 keys/
-
-# personal settings
 .vscode/
+
+# Local credentials and temporary files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
